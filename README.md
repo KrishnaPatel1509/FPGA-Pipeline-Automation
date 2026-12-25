@@ -4,7 +4,7 @@ An automated FPGA development and verification environment built around **Intel 
 
 ## Project Workflow
 
-<img width="1536" height="1024" alt="Work Flow" src="https://github.com/user-attachments/assets/d42a469c-e866-4f56-8f88-038d82e24e8a" />
+<img width="1536" height="1024" alt="FPGA_Pipeline_Workflow" src="https://github.com/user-attachments/assets/d6cbba51-a9f5-441a-86e3-6c2732f8f2f5" />
 
 ## Technologies Used
 - Verilog HDL
