@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-10-03_16-15-28",
+  "port": "DEMO",
+  "baud": 9600,
+  "format": "ascii",
+  "demo_mode": true,
+  "overall_status": "PASS",
+  "echo_pass_rate": "10/10",
+  "overrun_status": "OVERRUN_DETECTED",
+  "dropped_bytes": 3,
+  "tests": [
+    {
+      "test": "echo",
+      "total": 10,
+      "pass": 10,
+      "fail": 0,
+      "timeout": 0,
+      "status": "PASS"
+    },
+    {
+      "test": "burst_overrun",
+      "bytes_sent": 15,
+      "bytes_received": 12,
+      "dropped": 3,
+      "duration_ms": 215,
+      "status": "OVERRUN_DETECTED"
+    }
+  ],
+  "log_file": "E:\\krishna\\fpga_uart_pipeline\\logs\\uart_test_2026-10-03_16-15-28.log"
+}

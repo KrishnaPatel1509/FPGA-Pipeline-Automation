@@ -1,0 +1,2 @@
+Run,Timestamp,SlackNs,FmaxMHz,TimingStatus,LUTs,LEUtil,UART_Status,Faults,EchoPassRate,OverrunStatus
+1,2026-10-03_16-15-29,8.5,N/A,PASS,342,0.299,PASS,1,10/10,OVERRUN_DETECTED

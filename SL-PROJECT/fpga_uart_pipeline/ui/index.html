@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FPGA UART Verification & Fault-Reporting Pipeline | Paper UI</title>
+  <meta name="description" content="Engineering Paper Control Panel for Altera DE2-115 FPGA UART Verification Pipeline">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="paper-theme">
+
+  <!-- Top Navigation Header -->
+  <header class="paper-header">
+    <div class="header-container">
+      <div class="header-branding">
+        <div class="stamp-badge">ALTERA DE2-115</div>
+        <div class="app-title-group">
+          <h1>FPGA UART Verification Pipeline</h1>
+          <p class="subtitle">Cyclone IV EP4CE115F29C7 · Tcl + Python + Perl + Verilog-2001 · Engineering Lab Ledger</p>
+        </div>
+      </div>
+      
+      <div class="header-tools">
+        <!-- Live Hardware Detection Tag -->
+        <div class="hardware-pill-tag disconnected" id="header-hw-pill">
+          <span class="hw-dot"></span>
+          <span id="header-hw-text">Scanning Hardware...</span>
+        </div>
+
+        <button class="btn-paper btn-paper-sm" id="btn-scan-hw" title="Scan PC for connected serial ports & FPGA">
+          🔍 Scan Ports
+        </button>
+        <button class="btn-paper btn-paper-sm" id="btn-clear-database" title="Reset all test runs and clear log files">
+          🗑️ Reset Logs
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="paper-sheet">
+
+    <!-- Top Hardware Status Announcement Banner -->
+    <div class="hw-announcement-banner disconnected" id="hw-banner">
+      <div class="banner-icon" id="banner-icon">⚠️</div>
+      <div class="banner-content">
+        <div class="banner-title" id="banner-title">NO SERIAL HARDWARE DETECTED</div>
+        <div class="banner-desc" id="banner-desc">
+          No physical FPGA or USB-UART converter found on COM ports. Live mode will require physical connection. You can use <strong>Manual Demo Simulation</strong> to test all features.
+        </div>
+      </div>
+      <div class="banner-actions">
+        <button class="btn-paper btn-paper-sm" id="btn-refresh-banner">🔄 Re-check</button>
+      </div>
+    </div>
+
+    <!-- 4 Key Calibration & Metrics Cards -->
+    <section class="metrics-grid" aria-label="Pipeline Measurement Readouts">
+      
+      <!-- Metric 1: Worst Timing Slack -->
+      <div class="metric-card card-brown" id="card-slack">
+        <div class="metric-ribbon ribbon-red">STA TIMING</div>
+        <div class="metric-body">
+          <span class="metric-label">Worst Case Slack</span>
+          <div class="metric-readout" id="val-slack">--</div>
+          <div class="metric-caption" id="sub-slack">Target: 50.0 MHz (20.0 ns Clock)</div>
+        </div>
+        <div class="metric-stamp" id="stamp-slack">AWAITING RUN</div>
+      </div>
+
+      <!-- Metric 2: Logic Elements -->
+      <div class="metric-card card-brown" id="card-luts">
+        <div class="metric-ribbon ribbon-yellow">SYNTHESIS</div>
+        <div class="metric-body">
+          <span class="metric-label">Logic Utilization</span>
+          <div class="metric-readout" id="val-luts">--</div>
+          <div class="metric-caption" id="sub-luts">Cyclone IV 114k Logic Elements</div>
+        </div>
+        <div class="metric-stamp" id="stamp-luts">UNSYNTHESIZED</div>
+      </div>
+
+      <!-- Metric 3: Regression Pass Rate -->
+      <div class="metric-card card-brown" id="card-passrate">
+        <div class="metric-ribbon ribbon-red">REGRESSION</div>
+        <div class="metric-body">
+          <span class="metric-label">Echo Pass Rate</span>
+          <div class="metric-readout" id="val-passrate">--</div>
+          <div class="metric-caption" id="sub-passrate">0 test cycles executed</div>
+        </div>
+        <div class="metric-stamp" id="stamp-passrate">NO DATA</div>
+      </div>
+
+      <!-- Metric 4: Faults Detected -->
+      <div class="metric-card card-brown" id="card-faults">
+        <div class="metric-ribbon ribbon-yellow">FAULT AUDIT</div>
+        <div class="metric-body">
+          <span class="metric-label">Faults Detected</span>
+          <div class="metric-readout" id="val-faults">0 Total</div>
+          <div class="metric-caption" id="sub-faults">Overrun, Framing & Timeouts</div>
+        </div>
+        <div class="metric-stamp" id="stamp-faults">CLEAN</div>
+      </div>
+
+    </section>
+
+    <!-- Main Dual Work Area: Control Ledger + Teleprinter Console -->
+    <div class="workspace-grid">
+      
+      <!-- Left Column: Interactive Control Ledger -->
+      <section class="panel-ledger" aria-label="Control Panel">
+        
+        <div class="ledger-header">
+          <div class="ledger-title">
+            <span class="wax-seal">⚙️</span>
+            <h2>Pipeline Control Ledger</h2>
+          </div>
+          <span class="paper-badge badge-yellow" id="mode-badge">DEMO SIMULATION</span>
+        </div>
+
+        <!-- Mode Toggle Tabs (Paper Index Card Style) -->
+        <div class="paper-tabs">
+          <button class="tab-btn active" id="tab-demo" type="button">
+            🧪 Demo Mode (Simulation)
+          </button>
+          <button class="tab-btn" id="tab-live" type="button">
+            🔌 Live Hardware Mode
+          </button>
+        </div>
+
+        <!-- Virtual DE2-115 Indicator Rack (Lab Plate Style) -->
+        <div class="hardware-chassis">
+          <div class="chassis-header">
+            <span>DE2-115 FPGA STATUS DISPLAY</span>
+            <span class="chassis-sub" id="chassis-status-text">Simulated Virtual Board</span>
+          </div>
+
+          <div class="chassis-plate">
+            <!-- LEDR0: Heartbeat -->
+            <div class="chassis-led" id="led-heartbeat">
+              <div class="lamp lamp-green active"></div>
+              <span class="lamp-id">LEDR0</span>
+              <span class="lamp-name">Heartbeat</span>
+            </div>
+
+            <!-- LEDR1: Overrun -->
+            <div class="chassis-led" id="led-overrun">
+              <div class="lamp lamp-red"></div>
+              <span class="lamp-id">LEDR1</span>
+              <span class="lamp-name">Overrun</span>
+            </div>
+
+            <!-- LEDR2: Framing -->
+            <div class="chassis-led" id="led-framing">
+              <div class="lamp lamp-yellow"></div>
+              <span class="lamp-id">LEDR2</span>
+              <span class="lamp-name">Framing</span>
+            </div>
+
+            <!-- LEDR3: RX Active -->
+            <div class="chassis-led" id="led-rx">
+              <div class="lamp lamp-amber"></div>
+              <span class="lamp-id">LEDR3</span>
+              <span class="lamp-name">RX Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Configuration Form -->
+        <form class="ledger-form" id="pipeline-form" onsubmit="return false;">
+          
+          <!-- Serial Port Select (Only relevant in Live Mode) -->
+          <div class="field-row" id="group-serial-port" style="display: none;">
+            <label for="select-port" class="field-label">Serial COM Port:</label>
+            <div class="port-input-wrapper">
+              <select class="field-select" id="select-port">
+                <option value="">No Ports Detected</option>
+              </select>
+              <button class="btn-paper btn-paper-icon" id="btn-refresh-ports" type="button" title="Rescan Serial Ports">
+                🔄
+              </button>
+            </div>
+            <span class="field-hint" id="port-hint">Plug in your RS-232 cable to populate COM ports.</span>
+          </div>
+
+          <!-- Baud Rate -->
+          <div class="field-row">
+            <label for="select-baud" class="field-label">Baud Rate (Matches Verilog BAUD_DIVIDER = 5208):</label>
+            <select class="field-select" id="select-baud">
+              <option value="9600" selected>9600 Baud (5208 clk @ 50MHz Clock)</option>
+              <option value="19200">19200 Baud (2604 clk)</option>
+              <option value="38400">38400 Baud (1302 clk)</option>
+              <option value="57600">57600 Baud (868 clk)</option>
+              <option value="115200">115200 Baud (434 clk)</option>
+            </select>
+          </div>
+
+          <!-- Custom Data Format Selection (Any Data Format Testing) -->
+          <div class="field-row">
+            <label class="field-label">Test Data Format:</label>
+            <div class="format-pills" id="format-pills">
+              <button type="button" class="format-pill active" data-format="ascii">🔤 ASCII Text</button>
+              <button type="button" class="format-pill" data-format="hex">🔢 Raw HEX Bytes</button>
+              <button type="button" class="format-pill" data-format="binary">⚡ 8-bit Binary</button>
+              <button type="button" class="format-pill" data-format="pattern">🎲 Digital Pattern</button>
+              <button type="button" class="format-pill" data-format="burst">💥 Burst Stress</button>
+            </div>
+          </div>
+
+          <!-- Payload Input -->
+          <div class="field-row">
+            <div class="field-label-split">
+              <label for="input-payload" class="field-label" id="label-payload">Custom Payload to Transmit:</label>
+              <span class="payload-counter" id="payload-byte-count">10 Bytes</span>
+            </div>
+            <input type="text" class="field-input" id="input-payload" value="HELLO_FPGA" placeholder="Enter ASCII string (e.g. HELLO_FPGA)">
+            <span class="field-hint" id="hint-payload">String will be encoded and sent byte-by-byte for FPGA echo validation.</span>
+          </div>
+
+          <!-- Burst Packet Size for Overrun Test -->
+          <div class="field-row">
+            <label for="input-burst-size" class="field-label">Burst Packet Size (Bytes to Trigger FIFO Overrun):</label>
+            <input type="number" class="field-input" id="input-burst-size" value="15" min="5" max="100">
+            <span class="field-hint">Sends back-to-back bytes without inter-byte delay to verify LEDR1 overrun trip.</span>
+          </div>
+
+          <!-- Primary Execution Actions -->
+          <div class="primary-action-wrap">
+            <button class="btn-stamp btn-stamp-red" id="btn-run-all" type="button">
+              ⚡ Execute Complete 4-Stage Pipeline
+            </button>
+            <button class="btn-stamp btn-stamp-yellow" id="btn-manual-demo" type="button">
+              🧪 Generate Manual Demo Run
+            </button>
+          </div>
+
+          <!-- Individual Pipeline Stage Buttons -->
+          <div class="stages-grid">
+            <button class="btn-paper btn-stage" id="btn-run-uart" type="button">
+              📡 Run UART Echo Test
+            </button>
+            <button class="btn-paper btn-stage" id="btn-run-parser" type="button">
+              📊 Parse Reports (Python)
+            </button>
+            <button class="btn-paper btn-stage" id="btn-run-perl" type="button">
+              📑 Run Aggregator (Perl)
+            </button>
+            <button class="btn-paper btn-stage" id="btn-run-quartus" type="button">
+              ⚙️ Quartus Flow (Tcl)
+            </button>
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- Right Column: Engineering Log Teleprinter Terminal -->
+      <section class="panel-teleprinter" aria-label="Terminal Output">
+        
+        <div class="teleprinter-header">
+          <div class="header-left">
+            <span class="tape-punch">● ● ●</span>
+            <span class="tape-title">LABORATORY TELEPRINTER LOG TAPE</span>
+          </div>
+          <div class="header-right">
+            <button class="btn-paper btn-paper-xs" id="btn-clear-console">
+              Clear Tape
+            </button>
+          </div>
+        </div>
+
+        <div class="tape-scroll-body" id="terminal-body" role="log" aria-live="polite">
+          <div class="log-line log-info">[INFO] FPGA UART Verification Teleprinter Online.</div>
+          <div class="log-line log-muted">[SYSTEM] Paper UI Theme Loaded. Ready for hardware or manual demo testing.</div>
+          <div class="log-line log-muted">[HINT] Choose your data format (ASCII, HEX, Binary, Pattern) and click Run.</div>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- Bottom Historical Ledger Section -->
+    <section class="panel-ledger table-section" aria-label="Master Regression History">
+      
+      <div class="ledger-header">
+        <div class="ledger-title">
+          <span class="wax-seal">📜</span>
+          <h2>Master Regression Logbook</h2>
+        </div>
+
+        <div class="table-actions">
+          <button class="btn-paper btn-paper-sm" id="btn-export-csv">
+            📥 Export Master CSV Report
+          </button>
+        </div>
+      </div>
+
+      <div class="table-frame">
+        <table id="regression-table" class="paper-table">
+          <thead>
+            <tr>
+              <th>Run #</th>
+              <th>Timestamp</th>
+              <th>Slack (ns)</th>
+              <th>Fmax (MHz)</th>
+              <th>Timing Status</th>
+              <th>LUTs</th>
+              <th>UART Status</th>
+              <th>Faults</th>
+            </tr>
+          </thead>
+          <tbody id="regression-table-body">
+            <!-- Dynamically populated or empty state -->
+            <tr>
+              <td colspan="8" class="empty-table-cell">
+                <div class="empty-state-wrap">
+                  <span class="empty-icon">📂</span>
+                  <p class="empty-text">No test runs recorded yet.</p>
+                  <span class="empty-sub">Run a Live Hardware Test or click "Generate Manual Demo Run" to populate metrics.</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Engineering Footer -->
+  <footer class="paper-footer">
+    <div class="footer-container">
+      <p>Altera DE2-115 (Cyclone IV EP4CE115F29C7) Automated FPGA UART Verification Pipeline · Paper Lab UI</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

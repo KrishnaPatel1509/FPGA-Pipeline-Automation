@@ -1,0 +1,22 @@
+RUN MANIFEST
+============
+Run ID         : 2026-10-03_15-38-35
+Serial Port    : COM3
+Baud Rate      : 9600
+
+STAGE RESULTS:
+  Stage 1 (Tcl/Quartus) : SKIPPED
+  Stage 2 (Python Parse): PASS
+  Stage 3 (Python UART) : PASS
+  Stage 4 (Perl Agg)    : PASS
+
+FILES IN THIS RUN DIRECTORY:
+  parse_output.log
+  parsed_2026-10-03_15-33-04.json
+  parsed_2026-10-03_15-37-52.json
+  parsed_2026-10-03_15-38-35.json
+  perl_output.log
+  run_manifest.txt
+  uart_result_2026-10-03_15-38-35.json
+  uart_test_2026-10-03_15-38-35.log
+  uart_test_output.log

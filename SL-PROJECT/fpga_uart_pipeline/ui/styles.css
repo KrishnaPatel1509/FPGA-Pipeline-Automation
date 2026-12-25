@@ -1,0 +1,911 @@
+/* ==============================================================================
+   FPGA UART VERIFICATION PIPELINE - PAPER LAB UI THEME
+   Palette: Rich Espresso Brown, Crimson Red, Mustard & Ochre Yellow, Parchment
+   ============================================================================== */
+
+:root {
+  /* Paper Parchment Backgrounds */
+  --bg-parchment: #f8f2e6;
+  --bg-sheet: #fffdf9;
+  --bg-card: #fefcf7;
+  --bg-input: #ffffff;
+  --bg-subtle: #f4ede0;
+
+  /* Brown Palette (Primary Ink & Borders) */
+  --ink-walnut: #2c1a0e;
+  --ink-espresso: #3d2616;
+  --ink-sepia: #5e412b;
+  --ink-muted: #846852;
+  --border-light: #ded0be;
+  --border-medium: #c7b39b;
+  --border-dark: #826348;
+
+  /* Red Palette (Wax Seals, Stamps & Faults) */
+  --red-crimson: #b91c1c;
+  --red-scarlet: #dc2626;
+  --red-burgundy: #7f1d1d;
+  --red-bg: #fef2f2;
+  --red-border: rgba(185, 28, 28, 0.4);
+
+  /* Yellow & Amber Palette (Highlighters, Badges & Hardware) */
+  --yellow-mustard: #d97706;
+  --yellow-ochre: #b45309;
+  --yellow-gold: #f59e0b;
+  --yellow-bg: #fffbeb;
+  --yellow-border: rgba(217, 119, 6, 0.4);
+
+  /* Emerald / Olive for Passing States */
+  --green-olive: #15803d;
+  --green-bg: #f0fdf4;
+  --green-border: rgba(21, 128, 61, 0.35);
+
+  /* Typography */
+  --font-serif: 'Cinzel', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  /* Shapes & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+  --shadow-paper: 0 4px 16px rgba(44, 26, 14, 0.08), 0 1px 3px rgba(44, 26, 14, 0.04);
+  --shadow-card: 0 2px 8px rgba(60, 38, 22, 0.06);
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.paper-theme {
+  font-family: var(--font-sans);
+  background-color: var(--bg-parchment);
+  background-image: 
+    linear-gradient(rgba(130, 99, 72, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130, 99, 72, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink-walnut);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==============================================================================
+   Top Navigation Header
+   ============================================================================== */
+
+.paper-header {
+  background: var(--bg-sheet);
+  border-bottom: 2px solid var(--border-medium);
+  box-shadow: var(--shadow-paper);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-branding {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stamp-badge {
+  background: var(--red-burgundy);
+  color: #fffaf0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--red-crimson);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(127, 29, 29, 0.3);
+}
+
+.app-title-group h1 {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink-walnut);
+  letter-spacing: -0.01em;
+}
+
+.app-title-group .subtitle {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Hardware Pill Tag */
+.hardware-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-medium);
+  background: var(--bg-subtle);
+  color: var(--ink-espresso);
+  transition: var(--transition);
+}
+
+.hardware-pill-tag.connected {
+  background: var(--green-bg);
+  border-color: var(--green-olive);
+  color: var(--green-olive);
+}
+
+.hardware-pill-tag.disconnected {
+  background: var(--red-bg);
+  border-color: var(--red-crimson);
+  color: var(--red-crimson);
+}
+
+.hw-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Buttons (Paper Stamp Aesthetic) */
+.btn-paper {
+  background: var(--bg-sheet);
+  border: 1.5px solid var(--border-medium);
+  color: var(--ink-espresso);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 1px 3px rgba(44, 26, 14, 0.06);
+}
+
+.btn-paper:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-dark);
+  transform: translateY(-1px);
+}
+
+.btn-paper:active {
+  transform: translateY(0);
+}
+
+.btn-paper-sm {
+  padding: 6px 12px;
+  font-size: 11.5px;
+}
+
+.btn-paper-xs {
+  padding: 4px 8px;
+  font-size: 10.5px;
+}
+
+.btn-paper-icon {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+/* Primary Stamp Buttons (Red & Yellow) */
+.btn-stamp {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.btn-stamp:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+}
+
+.btn-stamp-red {
+  background: linear-gradient(135deg, #b91c1c, #991b1b);
+  color: #fffaf0;
+  border: 2px solid #7f1d1d;
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.28);
+}
+
+.btn-stamp-red:hover:not(:disabled) {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(185, 28, 28, 0.38);
+}
+
+.btn-stamp-yellow {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #311c08;
+  border: 2px solid #b45309;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+}
+
+.btn-stamp-yellow:hover:not(:disabled) {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
+}
+
+/* ==============================================================================
+   Main Sheet Container
+   ============================================================================== */
+
+.paper-sheet {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+  flex: 1;
+  width: 100%;
+}
+
+/* Hardware Status Banner */
+.hw-announcement-banner {
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+  border: 2px solid transparent;
+  transition: var(--transition);
+}
+
+.hw-announcement-banner.disconnected {
+  background: #fdf2f2;
+  border: 2px dashed #dc2626;
+  color: #7f1d1d;
+}
+
+.hw-announcement-banner.connected {
+  background: #f0fdf4;
+  border: 2px solid #16a34a;
+  color: #14532d;
+}
+
+.banner-icon {
+  font-size: 24px;
+}
+
+.banner-content {
+  flex: 1;
+}
+
+.banner-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+}
+
+.banner-desc {
+  font-size: 12px;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* ==============================================================================
+   4 Metrics Cards Grid (Paper Calibration Cards)
+   ============================================================================== */
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.metric-card {
+  background: var(--bg-sheet);
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.metric-card:hover {
+  border-color: var(--border-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-paper);
+}
+
+.metric-ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-bottom-left-radius: var(--radius-sm);
+  text-transform: uppercase;
+}
+
+.ribbon-red {
+  background: var(--red-crimson);
+  color: #fff;
+}
+
+.ribbon-yellow {
+  background: var(--yellow-mustard);
+  color: #fff;
+}
+
+.metric-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.metric-readout {
+  font-size: 30px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: var(--ink-walnut);
+  line-height: 1.15;
+  margin: 6px 0;
+}
+
+.metric-caption {
+  font-size: 11.5px;
+  color: var(--ink-sepia);
+}
+
+.metric-stamp {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--border-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ==============================================================================
+   Dual Workspace Grid
+   ============================================================================== */
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1024px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Panel Ledger Card */
+.panel-ledger {
+  background: var(--bg-sheet);
+  border: 2px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ledger-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px solid var(--border-light);
+  padding-bottom: 12px;
+}
+
+.ledger-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ledger-title h2 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-walnut);
+}
+
+.wax-seal {
+  font-size: 16px;
+}
+
+.paper-badge {
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-yellow {
+  background: var(--yellow-bg);
+  color: var(--yellow-ochre);
+  border: 1px solid var(--yellow-border);
+}
+
+.badge-red {
+  background: var(--red-bg);
+  color: var(--red-crimson);
+  border: 1px solid var(--red-border);
+}
+
+.badge-green {
+  background: var(--green-bg);
+  color: var(--green-olive);
+  border: 1px solid var(--green-border);
+}
+
+/* Tabs */
+.paper-tabs {
+  display: flex;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 4px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.tab-btn.active {
+  background: var(--bg-sheet);
+  color: var(--ink-walnut);
+  border: 1px solid var(--border-medium);
+  box-shadow: 0 1px 4px rgba(44, 26, 14, 0.08);
+}
+
+/* ==============================================================================
+   Virtual DE2-115 Indicator Rack (Lab Plate)
+   ============================================================================== */
+
+.hardware-chassis {
+  background: #2b1c12;
+  border: 2px solid #4a3020;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+  color: #e5d5c5;
+}
+
+.chassis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  color: #bfa892;
+}
+
+.chassis-plate {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chassis-led {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.lamp {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #3d2a1b;
+  border: 2px solid #5c3f2b;
+  transition: var(--transition);
+}
+
+.lamp-green.active {
+  background: #22c55e;
+  border-color: #86efac;
+  box-shadow: 0 0 12px #22c55e;
+}
+
+.lamp-red.active {
+  background: #ef4444;
+  border-color: #fca5a5;
+  box-shadow: 0 0 12px #ef4444;
+}
+
+.lamp-yellow.active {
+  background: #eab308;
+  border-color: #fef08a;
+  box-shadow: 0 0 12px #eab308;
+}
+
+.lamp-amber.active {
+  background: #f97316;
+  border-color: #fdba74;
+  box-shadow: 0 0 12px #f97316;
+}
+
+.lamp-id {
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #e5d5c5;
+}
+
+.lamp-name {
+  font-size: 9px;
+  color: #a8927e;
+  text-align: center;
+}
+
+/* ==============================================================================
+   Ledger Form Controls
+   ============================================================================== */
+
+.ledger-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-espresso);
+}
+
+.field-label-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.payload-counter {
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--yellow-ochre);
+  background: var(--yellow-bg);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--yellow-border);
+}
+
+.field-hint {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.field-input,
+.field-select {
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-walnut);
+  outline: none;
+  transition: var(--transition);
+}
+
+.field-input:focus,
+.field-select:focus {
+  border-color: var(--yellow-mustard);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+}
+
+.port-input-wrapper {
+  display: flex;
+  gap: 6px;
+}
+
+.port-input-wrapper select {
+  flex: 1;
+}
+
+/* Data Format Selector Pills */
+.format-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.format-pill {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-espresso);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.format-pill:hover {
+  background: var(--bg-sheet);
+  border-color: var(--border-dark);
+}
+
+.format-pill.active {
+  background: var(--yellow-bg);
+  border-color: var(--yellow-mustard);
+  color: var(--yellow-ochre);
+  box-shadow: 0 1px 4px rgba(217, 119, 6, 0.15);
+}
+
+/* Primary Execution Buttons */
+.primary-action-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Stages Grid */
+.stages-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-stage {
+  text-align: center;
+  font-size: 11.5px;
+  padding: 9px 10px;
+}
+
+/* ==============================================================================
+   Right Column: Teleprinter Terminal Output
+   ============================================================================== */
+
+.panel-teleprinter {
+  background: #1f140d;
+  border: 2px solid #452c1a;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-paper);
+  display: flex;
+  flex-direction: column;
+}
+
+.teleprinter-header {
+  background: #2a1a11;
+  border-bottom: 2px solid #452c1a;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tape-punch {
+  font-size: 10px;
+  color: var(--yellow-mustard);
+  letter-spacing: 0.1em;
+}
+
+.tape-title {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #dfcebe;
+}
+
+.tape-scroll-body {
+  background: #fbf7ee;
+  padding: 18px;
+  height: 520px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #24160c;
+  border-top: 1px solid var(--border-light);
+}
+
+.tape-scroll-body::-webkit-scrollbar {
+  width: 7px;
+}
+
+.tape-scroll-body::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 4px;
+}
+
+.log-line {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.log-pass {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.log-fault {
+  color: #b91c1c;
+  font-weight: 800;
+  background: rgba(185, 28, 28, 0.08);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.log-info {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.log-warn {
+  color: #c2410c;
+  font-weight: 600;
+}
+
+.log-muted {
+  color: #7c624d;
+}
+
+/* ==============================================================================
+   Bottom Historical Regression Table
+   ============================================================================== */
+
+.table-section {
+  margin-top: 8px;
+}
+
+.table-frame {
+  overflow-x: auto;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sheet);
+}
+
+.paper-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.paper-table th {
+  background: var(--bg-subtle);
+  color: var(--ink-sepia);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--border-medium);
+}
+
+.paper-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-light);
+  font-family: var(--font-mono);
+  color: var(--ink-walnut);
+}
+
+.paper-table tr:hover td {
+  background: rgba(217, 119, 6, 0.04);
+}
+
+.empty-table-cell {
+  text-align: center;
+  padding: 36px 20px !important;
+}
+
+.empty-state-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.empty-icon {
+  font-size: 26px;
+}
+
+.empty-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-espresso);
+}
+
+.empty-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* ==============================================================================
+   Footer
+   ============================================================================== */
+
+.paper-footer {
+  border-top: 2px solid var(--border-medium);
+  background: var(--bg-sheet);
+  padding: 16px 24px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  box-shadow: 0 -2px 8px rgba(44, 26, 14, 0.04);
+}

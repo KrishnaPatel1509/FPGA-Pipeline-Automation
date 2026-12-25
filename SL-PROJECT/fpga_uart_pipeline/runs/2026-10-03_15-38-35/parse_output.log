@@ -1,0 +1,6 @@
+[DEMO MODE] Creating fake parsed JSON without Quartus reports...
+[DEMO] Fake parsed JSON written to: E:\krishna\fpga_uart_pipeline\logs\parsed_2026-10-03_15-38-35.json
+       Timing:  PASS  (slack = +8.5 ns -- realistic for 50 MHz UART)
+       LUTs:    342 / 114480 (0.3% utilization)
+
+Next step: perl perl/aggregate_report.pl --log-dir logs

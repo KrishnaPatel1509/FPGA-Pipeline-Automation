@@ -1,0 +1,39 @@
+================================================================================
+  FPGA UART VERIFICATION PIPELINE -- MASTER REGRESSION REPORT
+  Generated : 2026-10-03 15:38:00
+  Log dir   : /e/krishna/fpga_uart_pipeline/logs
+================================================================================
+
+SUMMARY TABLE:
+------------------------------------------------------------------------------------------
+Run#  Timestamp             Slack(ns)   Fmax(MHz)   Timing   LUTs    UART_Status      Faults  
+------------------------------------------------------------------------------------------
+1     2026-10-03_15-33-04   8.5         N/A         PASS     342     PASS             9       
+2     2026-10-03_15-37-52   8.5         N/A         PASS     342     PASS             9       
+------------------------------------------------------------------------------------------
+
+STATISTICS:
+  Total runs         : 2
+  Passed             : 2
+  Failed             : 0
+  Total faults found : 18
+  Pass rate          : 100.0%
+
+TIMING TREND:
+  Worst slack (min)  : 8.5 ns
+  Best slack  (max)  : 8.5 ns
+  Average slack      : 8.500 ns
+  Interpretation     : All runs meet timing
+
+FAULT DETECTION:
+  Total UART faults logged across all runs: 18
+  (Combine with LEDR LED observations for complete fault picture)
+
+NEXT STEPS:
+  - If timing fails: try lower clock constraint in uart_project.sdc
+  - If echo test fails: check RS-232 cable, baud rate, and pin assignments
+  - If overrun not detected: increase --burst-size in uart_live_test.py
+
+================================================================================
+  Report complete. Use this table in your project writeup / interview demo.
+================================================================================
